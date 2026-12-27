@@ -16,7 +16,7 @@ Normalize the title and alt of an image automatically after upload, remove unfri
 
 = Docs and support =
 
-Check the support forum on WordPress.org. If you cannot locate any topics that pertain to your particular issue, post a new topic for it.
+For documentation or support, email josiahaccounts@gmail.com.
 
 = Privacy notices =
 
@@ -34,11 +34,7 @@ With the default configuration, this plugin, in itself, does not:
 
 == Frequently Asked Questions ==
 
-Do you have questions or issues use these support channels appropriately.
-
-1. [Support forum](https://wordpress.org/support/plugin/)
-
-[Support](https://contactform7.com/support/)
+For questions or issues, email josiahaccounts@gmail.com.
 
 == Screenshots ==
 
@@ -46,7 +42,9 @@ Do you have questions or issues use these support channels appropriately.
 
 == Changelog ==
 
-= 0.1 =
+= 0.2.0 =
+
+= 0.1.0 =
 
 * Initial release
 
