@@ -10,8 +10,17 @@
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Requires at least: 6.0
  * Requires PHP: 7.4
+ * Text Domain: seo-img-upload-title
 */
 if ( ! defined( 'ABSPATH' ) ) exit;
+
+define('SEO_IMG_UPLOAD_TITLE_VERSION', "0.2.0");
+define('SEO_IMG_UPLOAD_TITLE_BASENAME', plugin_basename(__FILE__));
+define('SEO_IMG_UPLOAD_TITLE_TEXTDOMAIN', "seo-img-upload-title");
+define('SEO_IMG_UPLOAD_TITLE_SLUG', "seo-img-upload-title");
+
+require_once plugin_dir_path(__FILE__).'settings.php';
+$settings = new Seo_Img_Upload_Title_Settings();
 
 function niut_clean_title_field(array $metadata, int $attachment_id, string $context)
 {
@@ -57,3 +66,11 @@ function niut_clean_title_field(array $metadata, int $attachment_id, string $con
 }
 
 add_filter('wp_generate_attachment_metadata', 'niut_clean_title_field', 10, 3);
+
+// Load and Run Settings
+
+$settings->register_hooks();
+
+// Register activation hook
+
+register_activation_hook(__FILE__, array($settings, 'activate'));
