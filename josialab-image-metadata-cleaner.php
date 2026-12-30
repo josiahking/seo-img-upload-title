@@ -4,11 +4,11 @@
  * Description: Cleans image attachment titles on upload and can use the cleaned title for missing alt text.
  * Version: 0.2.0
  * Author: Josiah Gerald
- * Author URI: https://geraldjosiah.blogpspot.com/
+ * Author URI: https://geraldjosiah.blogspot.com/
  * License: GPL v2 or later
  * Plugin URI: https://github.com/josiahking/seo-img-upload-title
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Requires at least: 6.0
+ * Requires at least: 6.9
  * Requires PHP: 7.4
  * Text Domain: josialab-image-metadata-cleaner
 */
@@ -20,7 +20,7 @@ define('JOSIALAB_IMAGE_METADATA_CLEANER_TEXTDOMAIN', 'josialab-image-metadata-cl
 define('JOSIALAB_IMAGE_METADATA_CLEANER_SLUG', 'josialab-image-metadata-cleaner');
 
 require_once plugin_dir_path(__FILE__).'settings.php';
-$settings = new JosiaLab_Image_Metadata_Cleaner_Settings();
+$josialab_image_metadata_cleaner_settings = new josialab_image_metadata_cleaner_settings();
 
 function josialab_image_metadata_cleaner_clean_title_field(array $metadata, int $attachment_id, string $context)
 {
@@ -30,8 +30,8 @@ function josialab_image_metadata_cleaner_clean_title_field(array $metadata, int 
     if(!wp_attachment_is_image($attachment_id)){
         return $metadata;
     }
-    $settings = new JosiaLab_Image_Metadata_Cleaner_Settings();
-    $options = $settings->get_options();
+    $josialab_image_metadata_cleaner_settings = new josialab_image_metadata_cleaner_settings();
+    $options = $josialab_image_metadata_cleaner_settings->get_options();
     $raw_title = get_the_title($attachment_id);
     // Remove Camera/device properties
     $clean = preg_replace(
@@ -80,8 +80,8 @@ add_filter('wp_generate_attachment_metadata', 'josialab_image_metadata_cleaner_c
 
 // Load and Run Settings
 
-$settings->register_hooks();
+$josialab_image_metadata_cleaner_settings->register_hooks();
 
 // Register activation hook
 
-register_activation_hook(__FILE__, array($settings, 'activate'));
+register_activation_hook(__FILE__, array($josialab_image_metadata_cleaner_settings, 'activate'));

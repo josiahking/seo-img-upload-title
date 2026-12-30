@@ -47,6 +47,7 @@ Do you have questions or issues? Email josiahaccounts@gmail.com.
 = 0.2.0 =
 
 * Updated the plugin name, slug-related metadata, and documentation.
+* Added more camera/device properties capture.
 
 = 0.1.0 =
 

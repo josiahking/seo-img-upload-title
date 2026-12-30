@@ -2,7 +2,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-class JosiaLab_Image_Metadata_Cleaner_Settings
+class josialab_image_metadata_cleaner_settings
 {
 
     /**
@@ -56,7 +56,7 @@ class JosiaLab_Image_Metadata_Cleaner_Settings
         $settings_link = sprintf(
             '<a href="%s">%s</a>',
             esc_url( $url ),
-            esc_html__('Settings', JOSIALAB_IMAGE_METADATA_CLEANER_TEXTDOMAIN)
+            esc_html__('Settings', 'josialab-image-metadata-cleaner')
         );
         array_unshift( $links, $settings_link);
 
@@ -70,8 +70,8 @@ class JosiaLab_Image_Metadata_Cleaner_Settings
     public function add_settings_page()
     {
         add_options_page(
-            __('JosiaLab Image Metadata Cleaner', JOSIALAB_IMAGE_METADATA_CLEANER_TEXTDOMAIN),
-            __('JosiaLab Image Metadata Cleaner', JOSIALAB_IMAGE_METADATA_CLEANER_TEXTDOMAIN),
+            __('JosiaLab Image Metadata Cleaner', 'josialab-image-metadata-cleaner'),
+            __('JosiaLab Image Metadata Cleaner', 'josialab-image-metadata-cleaner'),
             'manage_options',
             JOSIALAB_IMAGE_METADATA_CLEANER_SLUG,
             array($this, 'settings_page')
@@ -214,8 +214,7 @@ class JosiaLab_Image_Metadata_Cleaner_Settings
     public function render_standalone_numbers()
     {
         $options = $this->get_options();
-        $checked = ! empty( $options['standalone_numbers'] ) ? 'checked' : '';
-        echo '<input type="checkbox" name="'.JOSIALAB_IMAGE_METADATA_CLEANER_SLUG.'_options[standalone_numbers]" value="1" ' . $checked . '>';
+        echo '<input type="checkbox" name="' . esc_attr( JOSIALAB_IMAGE_METADATA_CLEANER_SLUG . '_options[standalone_numbers]' ) . '" value="1" ' . checked( $options['standalone_numbers'], 1, false ) . '>';
     }
 
     /**
@@ -225,8 +224,7 @@ class JosiaLab_Image_Metadata_Cleaner_Settings
     public function render_collapse_spaces()
     {
         $options = $this->get_options();
-        $checked = ! empty( $options['collapse_spaces'] ) ? 'checked' : '';
-        echo '<input type="checkbox" name="'.JOSIALAB_IMAGE_METADATA_CLEANER_SLUG.'_options[collapse_spaces]" value="1" ' . $checked . '>';
+        echo '<input type="checkbox" name="' . esc_attr( JOSIALAB_IMAGE_METADATA_CLEANER_SLUG . '_options[collapse_spaces]' ) . '" value="1" ' . checked( $options['collapse_spaces'], 1, false ) . '>';
     }
 
     /**
@@ -236,8 +234,7 @@ class JosiaLab_Image_Metadata_Cleaner_Settings
     public function render_use_fallback()
     {
         $options = $this->get_options();
-        $checked = ! empty( $options['use_fallback'] ) ? 'checked' : '';
-        echo '<input type="checkbox" name="'.JOSIALAB_IMAGE_METADATA_CLEANER_SLUG.'_options[use_fallback]" value="1" ' . $checked . '>';
+        echo '<input type="checkbox" name="' . esc_attr( JOSIALAB_IMAGE_METADATA_CLEANER_SLUG . '_options[use_fallback]' ) . '" value="1" ' . checked( $options['use_fallback'], 1, false ) . '>';
     }
 
     /**
@@ -247,7 +244,6 @@ class JosiaLab_Image_Metadata_Cleaner_Settings
     public function render_use_title_for_alt()
     {
         $options = $this->get_options();
-        $checked = ! empty( $options['use_title_for_alt'] ) ? 'checked' : '';
-        echo '<input type="checkbox" name="'.JOSIALAB_IMAGE_METADATA_CLEANER_SLUG.'_options[use_title_for_alt]" value="1" ' . $checked . '>';
+        echo '<input type="checkbox" name="' . esc_attr( JOSIALAB_IMAGE_METADATA_CLEANER_SLUG . '_options[use_title_for_alt]' ) . '" value="1" ' . checked( $options['use_title_for_alt'], 1, false ) . '>';
     }
 }
