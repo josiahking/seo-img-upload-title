@@ -1,7 +1,7 @@
 <?php
 /*
- * Plugin Name: SEO Image Upload Title
- * Description: Normalize the title and alt of an image automatically after upload, remove unfriendly SEO characters.
+ * Plugin Name: JosiaLab Image Metadata Cleaner
+ * Description: Cleans image attachment titles on upload and can use the cleaned title for missing alt text.
  * Version: 0.2.0
  * Author: Josiah Gerald
  * Author URI: https://geraldjosiah.blogpspot.com/
@@ -10,19 +10,19 @@
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Requires at least: 6.0
  * Requires PHP: 7.4
- * Text Domain: seo-img-upload-title
+ * Text Domain: josialab-image-metadata-cleaner
 */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define('SEO_IMG_UPLOAD_TITLE_VERSION', "0.2.0");
-define('SEO_IMG_UPLOAD_TITLE_BASENAME', plugin_basename(__FILE__));
-define('SEO_IMG_UPLOAD_TITLE_TEXTDOMAIN', "seo-img-upload-title");
-define('SEO_IMG_UPLOAD_TITLE_SLUG', "seo-img-upload-title");
+define('JOSIALAB_IMAGE_METADATA_CLEANER_VERSION', '0.2.0');
+define('JOSIALAB_IMAGE_METADATA_CLEANER_BASENAME', plugin_basename(__FILE__));
+define('JOSIALAB_IMAGE_METADATA_CLEANER_TEXTDOMAIN', 'josialab-image-metadata-cleaner');
+define('JOSIALAB_IMAGE_METADATA_CLEANER_SLUG', 'josialab-image-metadata-cleaner');
 
 require_once plugin_dir_path(__FILE__).'settings.php';
-$settings = new Seo_Img_Upload_Title_Settings();
+$settings = new JosiaLab_Image_Metadata_Cleaner_Settings();
 
-function seo_img_upload_title_clean_title_field(array $metadata, int $attachment_id, string $context)
+function josialab_image_metadata_cleaner_clean_title_field(array $metadata, int $attachment_id, string $context)
 {
     if('create' !== $context){
         return $metadata;
@@ -30,7 +30,7 @@ function seo_img_upload_title_clean_title_field(array $metadata, int $attachment
     if(!wp_attachment_is_image($attachment_id)){
         return $metadata;
     }
-    $settings = new Seo_Img_Upload_Title_Settings();
+    $settings = new JosiaLab_Image_Metadata_Cleaner_Settings();
     $options = $settings->get_options();
     $raw_title = get_the_title($attachment_id);
     // Remove Camera/device properties
@@ -72,7 +72,7 @@ function seo_img_upload_title_clean_title_field(array $metadata, int $attachment
     return $metadata;
 }
 
-add_filter('wp_generate_attachment_metadata', 'seo_img_upload_title_clean_title_field', 10, 3);
+add_filter('wp_generate_attachment_metadata', 'josialab_image_metadata_cleaner_clean_title_field', 10, 3);
 
 // Load and Run Settings
 

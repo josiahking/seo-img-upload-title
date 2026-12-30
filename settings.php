@@ -2,7 +2,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-class Seo_Img_Upload_Title_Settings
+class JosiaLab_Image_Metadata_Cleaner_Settings
 {
 
     /**
@@ -25,7 +25,7 @@ class Seo_Img_Upload_Title_Settings
      */
     public function activate()
     {
-        add_option(SEO_IMG_UPLOAD_TITLE_SLUG.'_options', $this->get_options());
+        add_option(JOSIALAB_IMAGE_METADATA_CLEANER_SLUG.'_options', $this->get_options());
     }
 
     /**
@@ -37,7 +37,7 @@ class Seo_Img_Upload_Title_Settings
         add_action('admin_init', array($this, 'register_settings'));
         add_action('admin_enqueue_scripts', array($this, 'load_admin_settings_assets'));
         add_filter(
-            'plugin_action_links_' . SEO_IMG_UPLOAD_TITLE_BASENAME,
+            'plugin_action_links_' . JOSIALAB_IMAGE_METADATA_CLEANER_BASENAME,
             array($this, 'add_plugin_action_link')
         );
     }
@@ -50,13 +50,13 @@ class Seo_Img_Upload_Title_Settings
     {
         $url = add_query_arg(
             'page',
-            SEO_IMG_UPLOAD_TITLE_SLUG,
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG,
             admin_url( 'options-general.php' )
         );
         $settings_link = sprintf(
             '<a href="%s">%s</a>',
             esc_url( $url ),
-            esc_html__('Settings', SEO_IMG_UPLOAD_TITLE_TEXTDOMAIN)
+            esc_html__('Settings', JOSIALAB_IMAGE_METADATA_CLEANER_TEXTDOMAIN)
         );
         array_unshift( $links, $settings_link);
 
@@ -70,10 +70,10 @@ class Seo_Img_Upload_Title_Settings
     public function add_settings_page()
     {
         add_options_page(
-            __('SEO Image Upload Title', SEO_IMG_UPLOAD_TITLE_TEXTDOMAIN),
-            __('SEO Image Upload Title', SEO_IMG_UPLOAD_TITLE_TEXTDOMAIN),
+            __('JosiaLab Image Metadata Cleaner', JOSIALAB_IMAGE_METADATA_CLEANER_TEXTDOMAIN),
+            __('JosiaLab Image Metadata Cleaner', JOSIALAB_IMAGE_METADATA_CLEANER_TEXTDOMAIN),
             'manage_options',
-            SEO_IMG_UPLOAD_TITLE_SLUG,
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG,
             array($this, 'settings_page')
         );
     }
@@ -92,8 +92,8 @@ class Seo_Img_Upload_Title_Settings
             <h1><?php echo esc_html( get_admin_page_title() ); ?></h1>
             <form action="options.php" method="post">
             <?php
-                settings_fields( SEO_IMG_UPLOAD_TITLE_SLUG.'_group' );
-                do_settings_sections( SEO_IMG_UPLOAD_TITLE_SLUG );
+                settings_fields( JOSIALAB_IMAGE_METADATA_CLEANER_SLUG.'_group' );
+                do_settings_sections( JOSIALAB_IMAGE_METADATA_CLEANER_SLUG );
                 submit_button( 'Save Settings' );
             ?>
             </form>
@@ -108,10 +108,10 @@ class Seo_Img_Upload_Title_Settings
     public function load_admin_settings_assets()
     {
         wp_enqueue_style(
-            SEO_IMG_UPLOAD_TITLE_SLUG,
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG,
             plugin_dir_url( __FILE__).'css/admin.css',
             array(),
-            SEO_IMG_UPLOAD_TITLE_VERSION
+            JOSIALAB_IMAGE_METADATA_CLEANER_VERSION
         );
     }
 
@@ -122,8 +122,8 @@ class Seo_Img_Upload_Title_Settings
     public function register_settings()
     {
         register_setting(
-            SEO_IMG_UPLOAD_TITLE_SLUG.'_group',
-            SEO_IMG_UPLOAD_TITLE_SLUG.'_options',
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG.'_group',
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG.'_options',
             array(
                 'type'              => 'array',
                 'default'           => $this->get_defaults(),
@@ -132,42 +132,42 @@ class Seo_Img_Upload_Title_Settings
         );
 
         add_settings_section(
-            SEO_IMG_UPLOAD_TITLE_SLUG. '-general-section',
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG. '-general-section',
             'General Configuration',
             '',
-            SEO_IMG_UPLOAD_TITLE_SLUG
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG
         );
 
         add_settings_field(
-            SEO_IMG_UPLOAD_TITLE_SLUG.'-standalone-numbers',
-            'Remove standalone numbers/dates',
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG.'-standalone-numbers',
+            'Remove standalone numbers',
             array($this, 'render_standalone_numbers'),
-            SEO_IMG_UPLOAD_TITLE_SLUG,
-            SEO_IMG_UPLOAD_TITLE_SLUG. '-general-section'
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG,
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG. '-general-section'
         );
 
         add_settings_field(
-            SEO_IMG_UPLOAD_TITLE_SLUG.'-collapse-spaces',
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG.'-collapse-spaces',
             'Collapse white spaces',
             array($this, 'render_collapse_spaces'),
-            SEO_IMG_UPLOAD_TITLE_SLUG,
-            SEO_IMG_UPLOAD_TITLE_SLUG. '-general-section'
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG,
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG. '-general-section'
         );
 
         add_settings_field(
-            SEO_IMG_UPLOAD_TITLE_SLUG.'-use-fallback',
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG.'-use-fallback',
             'Use Blog/Site Title as Fallback',
             array($this, 'render_use_fallback'),
-            SEO_IMG_UPLOAD_TITLE_SLUG,
-            SEO_IMG_UPLOAD_TITLE_SLUG. '-general-section'
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG,
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG. '-general-section'
         );
 
         add_settings_field(
-            SEO_IMG_UPLOAD_TITLE_SLUG.'-use-title-for-alt',
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG.'-use-title-for-alt',
             'Use Title for Alt',
             array($this, 'render_use_title_for_alt'),
-            SEO_IMG_UPLOAD_TITLE_SLUG,
-            SEO_IMG_UPLOAD_TITLE_SLUG. '-general-section'
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG,
+            JOSIALAB_IMAGE_METADATA_CLEANER_SLUG. '-general-section'
         );
     }
 
@@ -191,7 +191,18 @@ class Seo_Img_Upload_Title_Settings
     public function get_options()
     {
         $defaults = $this->get_defaults();
-        $saved = get_option(SEO_IMG_UPLOAD_TITLE_SLUG.'_options', array());
+        $option_name = JOSIALAB_IMAGE_METADATA_CLEANER_SLUG.'_options';
+        $saved = get_option($option_name, false);
+
+        if ( false === $saved ) {
+            $legacy_options = get_option('seo-img-upload-title_options', false);
+            if ( false !== $legacy_options ) {
+                add_option($option_name, $legacy_options);
+                $saved = get_option($option_name, $legacy_options);
+            } else {
+                $saved = array();
+            }
+        }
 
         return wp_parse_args($saved, $defaults);
     }
@@ -204,7 +215,7 @@ class Seo_Img_Upload_Title_Settings
     {
         $options = $this->get_options();
         $checked = ! empty( $options['standalone_numbers'] ) ? 'checked' : '';
-        echo '<input type="checkbox" name="'.SEO_IMG_UPLOAD_TITLE_SLUG.'_options[standalone_numbers]" value="1" ' . $checked . '>';
+        echo '<input type="checkbox" name="'.JOSIALAB_IMAGE_METADATA_CLEANER_SLUG.'_options[standalone_numbers]" value="1" ' . $checked . '>';
     }
 
     /**
@@ -215,7 +226,7 @@ class Seo_Img_Upload_Title_Settings
     {
         $options = $this->get_options();
         $checked = ! empty( $options['collapse_spaces'] ) ? 'checked' : '';
-        echo '<input type="checkbox" name="'.SEO_IMG_UPLOAD_TITLE_SLUG.'_options[collapse_spaces]" value="1" ' . $checked . '>';
+        echo '<input type="checkbox" name="'.JOSIALAB_IMAGE_METADATA_CLEANER_SLUG.'_options[collapse_spaces]" value="1" ' . $checked . '>';
     }
 
     /**
@@ -226,7 +237,7 @@ class Seo_Img_Upload_Title_Settings
     {
         $options = $this->get_options();
         $checked = ! empty( $options['use_fallback'] ) ? 'checked' : '';
-        echo '<input type="checkbox" name="'.SEO_IMG_UPLOAD_TITLE_SLUG.'_options[use_fallback]" value="1" ' . $checked . '>';
+        echo '<input type="checkbox" name="'.JOSIALAB_IMAGE_METADATA_CLEANER_SLUG.'_options[use_fallback]" value="1" ' . $checked . '>';
     }
 
     /**
@@ -237,6 +248,6 @@ class Seo_Img_Upload_Title_Settings
     {
         $options = $this->get_options();
         $checked = ! empty( $options['use_title_for_alt'] ) ? 'checked' : '';
-        echo '<input type="checkbox" name="'.SEO_IMG_UPLOAD_TITLE_SLUG.'_options[use_title_for_alt]" value="1" ' . $checked . '>';
+        echo '<input type="checkbox" name="'.JOSIALAB_IMAGE_METADATA_CLEANER_SLUG.'_options[use_title_for_alt]" value="1" ' . $checked . '>';
     }
 }
