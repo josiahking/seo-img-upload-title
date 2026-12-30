@@ -34,7 +34,11 @@ function josialab_image_metadata_cleaner_clean_title_field(array $metadata, int 
     $options = $settings->get_options();
     $raw_title = get_the_title($attachment_id);
     // Remove Camera/device properties
-    $clean = preg_replace('/^(img|dsc|screenshot|photo|image|img|cropped)[-_]*/i', '', $raw_title);
+    $clean = preg_replace(
+        '/^(?:(?:DSCN?|IMG|GOPR)(?=\d)|(?:DSCN?|IMG|PXL|SAM|SAMSUNG|GOPR|DJI)[-_\s]+|(?:WhatsApp[-_\s]+Image|Screen[-_\s]+Shot|Screenshot|Photo|Image|Cropped|Capture)[-_\s]+)/i',
+        '',
+        $raw_title
+    );
 
     // Replace hyphens, underscore, dots with space
     $clean = preg_replace('/[-_.,]+/',' ', $clean);
